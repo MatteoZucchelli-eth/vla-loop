@@ -1,0 +1,14 @@
+# Baseline: NVIDIA's GR00T N1.7 LIBERO-Spatial checkpoint, standard protocol.
+sim:
+  num_envs: 5
+  max_episode_steps: 720
+policy:
+  model_path: /data/checkpoints/GR00T-N1.7-LIBERO/libero_spatial
+  embodiment_tag: LIBERO_PANDA
+  n_action_steps: 8
+rollout:
+  suite: libero_spatial
+  episodes_per_task: 50
+  seed: 0
+wandb:
+  project: vla-loop

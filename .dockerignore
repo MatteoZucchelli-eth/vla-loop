@@ -1,0 +1,8 @@
+# Build context = repo root, but images only need a few files.
+# Ignore everything, then allow only what the Dockerfiles COPY.
+*
+!docker/
+!third_party/Isaac-GR00T/pyproject.toml
+!third_party/Isaac-GR00T/uv.lock
+!third_party/Isaac-GR00T/external_dependencies/LIBERO/
+third_party/Isaac-GR00T/external_dependencies/LIBERO/.git

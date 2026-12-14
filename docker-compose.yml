@@ -1,0 +1,43 @@
+# Start:   docker compose up -d --build        (sim + policy)
+# Attach:  VS Code -> "Attach to Running Container" -> vla-loop-policy-1 / vla-loop-sim-1
+# Shell:   docker compose exec policy bash
+# Train:   docker compose --profile train up -d train
+#
+# All containers use the host network, so they talk over 127.0.0.1 (loopback).
+# They run as your host user, so files written to the mounts are owned by you.
+
+name: vla-loop
+
+x-common: &common
+  network_mode: host
+  ipc: host                     # shared memory for data loaders / many processes
+  user: "${HOST_UID}:${HOST_GID}"
+  env_file: .env
+  working_dir: /workspace
+  volumes:
+    - ./:/workspace             # code (mounted, never copied)
+    - ${DATA_DIR}:/data         # models, datasets, rollouts, wandb
+  deploy:
+    resources:
+      reservations:
+        devices:
+          - driver: nvidia
+            count: all
+            capabilities: [gpu]
+
+services:
+  sim:
+    <<: *common
+    build: { context: ., dockerfile: docker/sim/Dockerfile }
+    image: vla-loop/sim:dev
+
+  policy:
+    <<: *common
+    build: { context: ., dockerfile: docker/policy/Dockerfile }
+    image: vla-loop/policy:dev
+
+  train:
+    <<: *common
+    profiles: ["train"]         # not started by default
+    build: { context: ., dockerfile: docker/train/Dockerfile }
+    image: vla-loop/train:dev

@@ -1,0 +1,15 @@
+# Tiny run to check the pipeline end to end (minutes, not hours).
+sim:
+  num_envs: 2
+  max_episode_steps: 300
+policy:
+  model_path: /data/checkpoints/GR00T-N1.7-LIBERO/libero_spatial
+  n_action_steps: 8
+rollout:
+  suite: libero_spatial
+  task_ids: [0]
+  episodes_per_task: 2
+  seed: 0
+  run_name: smoke
+wandb:
+  enabled: false

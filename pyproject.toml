@@ -1,0 +1,20 @@
+# Not installed: the containers find the code via PYTHONPATH.
+# This file only configures tools (pytest, ruff).
+
+[project]
+name = "vla-loop"
+version = "0.0.1"
+requires-python = ">=3.12"
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+markers = [
+    "gpu: needs the GPU (run in the policy container)",
+    "sim: needs LIBERO (run in the sim container)",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["src"]
